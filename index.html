@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#5D9CEC">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="SANA & MIMO">
+    <meta name="description" content="SANA & MIMO: gestiona citas médicas, medicación y constantes vitales de forma privada en tu dispositivo.">
+    <title>SANA & MIMO - Tu Compañera de Salud</title>
+    <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css?v=final">
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <style>
+        /* FORCE HIDE CALENDAR ICON (Internal Style to banish cache issues) */
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="date"]::-webkit-inner-spin-button {
+            display: none !important;
+            -webkit-appearance: none !important;
+            background: none !important;
+            width: 0 !important;
+            height: 0 !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+        }
+
+        input[type="date"] {
+            -moz-appearance: textfield !important;
+            /* Firefox fix */
+            appearance: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <img src="assets/images/splash_logo.jpg" alt="SANA & MIMO" class="splash-logo">
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+    <div id="app">
+        <!-- Navigation / Header -->
+        <header class="main-header">
+            <div class="logo-container">
+                <img src="assets/images/logo.png" alt="SANA Logo" class="app-logo">
+            </div>
+            <button id="menu-btn" aria-label="Menú">☰</button>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="content-area">
+            <!-- Dynamic Content will be injected here -->
+            <section id="welcome-screen" class="screen active">
+                <div class="hero-container">
+                    <img src="assets/images/sana_character.jpg" alt="SANA" class="hero-image">
+                    <div class="speech-bubble">
+                        <h2>¡Hola! Soy SANA</h2>
+                        <p>Estoy aquí para cuidar de ti.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer / Quick Actions -->
+        <footer class="main-footer">
+            <p>© 2026 SANA & MIMO</p>
+        </footer>
+    </div>
+
+    <!-- Scripts (Loaded globally for local file compatibility) -->
+    <script src="js/storage.js?v=final"></script>
+    <script src="js/modules/appointments.js?v=final"></script>
+    <script src="js/modules/medications.js?v=final"></script>
+    <script src="js/modules/vitals.js?v=final"></script>
+    <script src="js/app.js?v=final"></script>
+    <script>
+        // Redundant SW registration removed (handled in app.js)
+    </script>
+</body>
+
+</html>

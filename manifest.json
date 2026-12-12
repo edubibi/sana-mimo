@@ -1,0 +1,25 @@
+{
+  "name": "SANA & MIMO - Tu Compañera de Salud",
+  "short_name": "SANA & MIMO",
+  "description": "Gestiona tus citas médicas, medicación y constantes vitales de forma privada y local.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F7FA",
+  "theme_color": "#5D9CEC",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

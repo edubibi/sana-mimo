@@ -1,0 +1,35 @@
+:root {
+    /* Brand Colors */
+    --color-sana-blue: #5D9CEC;
+    --color-sana-light: #AABEE8;
+    --color-mimo-peach: #FFB380;
+    --color-mimo-dark: #D98850;
+    --color-logo-green: #9CCD64;
+
+    /* Functional Colors */
+    --color-primary: var(--color-sana-blue);
+    --color-secondary: var(--color-mimo-peach);
+    --color-accent: var(--color-logo-green);
+    --color-success: #8CC152;
+    --color-warning: #F6BB42;
+    --color-danger: #E9573F;
+
+    /* Neutrals */
+    --color-bg-body: #F5F7FA;
+    --color-bg-card: #FFFFFF;
+    --color-text-main: #3C3F4D;
+    --color-text-muted: #8E929E;
+
+    /* Layout */
+    --header-height: 60px;
+    --border-radius: 12px;
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Typography */
+    --font-heading: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-body: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
