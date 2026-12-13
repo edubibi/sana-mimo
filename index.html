@@ -13,7 +13,7 @@
     <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
     <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="css/styles.css?v=final">
+    <link rel="stylesheet" href="css/styles.css?v=3">
     <!-- PWA Manifest -->
     <link rel="manifest" href="manifest.json">
     <style>
@@ -74,17 +74,26 @@
         <footer class="main-footer">
             <p>© 2026 SANA & MIMO</p>
         </footer>
+
+        <!-- Botones de ayuda rápida (siempre visibles) -->
+        <div id="quick-help-bar" class="quick-help-bar is-hidden" role="group" aria-label="Ayuda rápida">
+            <button type="button" class="quick-btn quick-sos" onclick="window.App.openSOS()">
+                <span class="quick-icon" aria-hidden="true">🚨</span>
+                <span class="quick-text"><strong>SOS</strong><small>112 · Emergencias</small></span>
+            </button>
+            <button type="button" class="quick-btn quick-family" onclick="window.App.callFamily()">
+                <span class="quick-icon" aria-hidden="true">👪</span>
+                <span class="quick-text"><strong id="quick-family-label">Familiar</strong><small>Llamar</small></span>
+            </button>
+        </div>
     </div>
 
     <!-- Scripts (Loaded globally for local file compatibility) -->
-    <script src="js/storage.js?v=final"></script>
-    <script src="js/modules/appointments.js?v=final"></script>
-    <script src="js/modules/medications.js?v=final"></script>
-    <script src="js/modules/vitals.js?v=final"></script>
-    <script src="js/app.js?v=final"></script>
-    <script>
-        // Redundant SW registration removed (handled in app.js)
-    </script>
+    <script src="js/storage.js?v=3"></script>
+    <script src="js/modules/appointments.js?v=3"></script>
+    <script src="js/modules/medications.js?v=3"></script>
+    <script src="js/modules/vitals.js?v=3"></script>
+    <script src="js/app.js?v=3"></script>
 </body>
 
 </html>

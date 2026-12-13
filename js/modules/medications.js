@@ -60,7 +60,7 @@ window.MedicationsModule = {
         if (medIndex === -1) return;
 
         const todayStr = new Date().toDateString();
-        const lastTakenStr = meds[medIndex].lastTaken new Date(meds[medIndex].lastTaken).toDateString() : '';
+        const lastTakenStr = meds[medIndex].lastTaken ? new Date(meds[medIndex].lastTaken).toDateString() : '';
 
         if (lastTakenStr === todayStr) {
             // Undo take
@@ -100,18 +100,18 @@ window.MedicationsModule = {
             `;
         } else {
             meds.forEach(med => {
-                const lastTakenStr = med.lastTaken new Date(med.lastTaken).toDateString() : '';
+                const lastTakenStr = med.lastTaken ? new Date(med.lastTaken).toDateString() : '';
                 const isTakenToday = lastTakenStr === todayStr;
 
                 html += `
-                    <div class="card med-card" style="border-left: 5px solid ${isTakenToday 'var(--color-success)' : 'var(--color-text-muted)'}">
+                    <div class="card med-card" style="border-left: 5px solid ${isTakenToday ? 'var(--color-success)' : 'var(--color-text-muted)'}">
                         <div class="med-info">
                             <h3>${med.name}</h3>
-                            <p>${med.dose || ''} ${med.freq `• ${med.freq}` : ''}</p>
+                            <p>${med.dose || ''} ${med.freq ? '• ' + med.freq : ''}</p>
                         </div>
                         <div class="med-actions" style="display:flex; align-items:center; gap:10px;">
-                            <button class="check-med-btn" onclick="window.MedicationsModule.toggleCheck('${med.id}')" style="background:none; font-size:1.5rem; opacity:${isTakenToday 1 : 0.3}" title="${isTakenToday 'Tomado hoy' : 'Marcar como tomado'}">
-                                ${isTakenToday '✅' : '⬜'}
+                            <button class="check-med-btn" onclick="window.MedicationsModule.toggleCheck('${med.id}')" style="background:none; font-size:1.5rem; opacity:${isTakenToday ? 1 : 0.3}" title="${isTakenToday ? 'Tomado hoy' : 'Marcar como tomado'}">
+                                ${isTakenToday ? '✅' : '⬜'}
                             </button>
                             <button class="delete-med-btn" onclick="window.MedicationsModule.deleteMedication('${med.id}')" style="background:none;" title="Eliminar tratamiento">🗑️</button>
                         </div>
@@ -153,5 +153,16 @@ window.MedicationsModule = {
                 </form>
             </div>
         `;
+    },
+
+    // Alias usados por el router
+    renderList(container) {
+        if (container) this.container = container;
+        this.render();
+    },
+
+    renderForm(container) {
+        if (container) this.container = container;
+        this.renderAddForm();
     }
 };

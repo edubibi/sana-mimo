@@ -25,7 +25,8 @@ window.AppointmentsModule = {
             const doctorInput = document.getElementById('appt-doctor');
             const doctor = doctorInput ? doctorInput.value : '';
             const location = document.getElementById('appt-location').value;
-            const notes = document.getElementById('appt-notes').value;
+            const notesInput = document.getElementById('appt-notes');
+            const notes = notesInput ? notesInput.value : '';
 
             if (!title || !date) {
                 window.App.showToast('El título y la fecha son obligatorios.', 'error');

@@ -5,9 +5,11 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#F5F7FA",
   "theme_color": "#5D9CEC",
   "lang": "es",
+  "categories": ["health", "medical", "lifestyle"],
   "icons": [
     {
       "src": "assets/icons/icon-192.png",
@@ -20,6 +22,34 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "SOS · Llamar al 112",
+      "short_name": "SOS 112",
+      "description": "Llamar a emergencias (112)",
+      "url": "./index.html#sos",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Llamar a mi familiar",
+      "short_name": "Familiar",
+      "description": "Llamar al familiar de confianza",
+      "url": "./index.html#familiar",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

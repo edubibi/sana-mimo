@@ -39,7 +39,8 @@ window.VitalsModule = {
         const type = document.getElementById('vital-type').value;
         const value1 = document.getElementById('vital-val1').value;
         const value2 = document.getElementById('vital-val2').value; // Optional (e.g. Diastolic)
-        const value3 = document.getElementById('vital-val3') document.getElementById('vital-val3').value : ''; // Optional Heart Rate
+        const value3El = document.getElementById('vital-val3');
+        const value3 = value3El ? value3El.value : ''; // Optional Heart Rate
         const date = document.getElementById('vital-date').value;
         const time = document.getElementById('vital-time').value;
 
@@ -115,7 +116,7 @@ window.VitalsModule = {
         vitals.forEach(v => {
             const dateStr = new Date(v.date).toLocaleDateString();
             const typeLabel = this.getVitalLabel(v.type);
-            let valStr = `${v.value1}${v.value2 '/' + v.value2 : ''} ${this.getVitalUnit(v.type)}`;
+            let valStr = `${v.value1}${v.value2 ? '/' + v.value2 : ''} ${this.getVitalUnit(v.type)}`;
             if (v.type === 'bp' && v.value3) valStr += ` (Pulso: ${v.value3})`;
 
             tableHtml += `
@@ -207,7 +208,7 @@ window.VitalsModule = {
         } else {
             vitals.forEach(vital => {
                 const dateObj = new Date(vital.date);
-                let valueDisplay = `${vital.value1}${vital.value2 '/' + vital.value2 : ''}`;
+                let valueDisplay = `${vital.value1}${vital.value2 ? '/' + vital.value2 : ''}`;
 
                 // Special display for BP with Heart Rate
                 if (vital.type === 'bp' && vital.value3) {
@@ -240,7 +241,7 @@ window.VitalsModule = {
 
     renderMiniStat(allVitals, type, label, icon) {
         const latest = allVitals.find(v => v.type === type);
-        const value = latest `${latest.value1}${latest.value2 '/' + latest.value2 : ''}` : '--';
+        const value = latest ? `${latest.value1}${latest.value2 ? '/' + latest.value2 : ''}` : '--';
 
         // Add onclick to card
         return `
@@ -309,8 +310,8 @@ window.VitalsModule = {
             const isBP = type === 'bp';
             const val2 = document.getElementById('sc-val2');
             const val3 = document.getElementById('sc-val3');
-            if (val2) val2.style.display = isBP 'block' : 'none';
-            if (val3) val3.style.display = isBP 'block' : 'none';
+            if (val2) val2.style.display = isBP ? 'block' : 'none';
+            if (val3) val3.style.display = isBP ? 'block' : 'none';
         };
 
         // Auto-Fill Logic with Pre-selection
@@ -329,5 +330,16 @@ window.VitalsModule = {
 
         // Initialize visibility
         this.toggleFields(typeSelect.value);
+    },
+
+    // Alias usados por el router
+    renderSelection(container) {
+        if (container) this.container = container;
+        this.render();
+    },
+
+    renderForm(container) {
+        if (container) this.container = container;
+        this.renderAddForm();
     }
 };
